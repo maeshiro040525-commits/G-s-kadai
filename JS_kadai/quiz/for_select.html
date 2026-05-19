@@ -1,0 +1,67 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>for: 反復処理の確認:for＆SELECT</title>
+    <script src="js/jquery-2.1.3.min.js"></script>
+</head>
+
+<body>
+    <h1>for: 反復処理の確認:for＆SELECT</h1>
+    <select id="view"></select><br>
+    <select id="view2"></select><br>
+    <select id="view3"></select>
+
+    <script>
+        //-------------------------------------------------
+        //ここから下に記述
+
+
+        //1.変数の入れ物を作成
+         //2.繰返し処理で、HTMLタグと表示文字を作成
+        // function selectBoxCreate(start,end){
+        //            let str="";
+        //              for(let i=start;i<end;i++){
+        //                   str += `<option>${i}</option>`;
+        //              }  
+        //              return str;
+        // }
+        // const date=selectBoxCreate(1,32);
+        // const month=selectBoxCreate(1,13);
+        // const year=selectBoxCreate(2024,2034);
+
+        // $("#view").html(date);
+        // $("#view2").html(month);
+        // $("#view3").html(year);
+
+        // var object = {
+        //     name: "Alice",
+        //     age: 30,
+        //     city: "New York"
+        // };
+
+        // console.log(object);
+        // console.log(object.name);
+
+
+        var aaa =[{name: "Alice", age: 30}, {name: "Bob", age: 25}
+        ];
+
+        // console.log("obj " + aaa);
+        // alert(aaa[1].name);
+
+        var bbb =JSON.stringify(aaa);
+        console.log("JSON" + bbb);
+        var ccc =JSON.parse(bbb);
+        console.log("parse" + ccc);
+
+
+
+
+        //ここから上に記述
+        //-------------------------------------------------
+    </script>
+</body>
+
+</html>

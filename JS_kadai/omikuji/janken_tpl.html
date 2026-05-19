@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <link rel="stylesheet" href="css/sample.css">
+    <title>じゃんけん</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>じゃんけん</h1>
+    </header>
+
+    <main>
+        <ul>
+            <li id="gu_btn"></li>
+            <li id="cho_btn"></li>
+            <li id="par_btn"></li>
+        </ul>
+        <div>コンピュータの出した手は？「<span id="pc_hands">なに？</span>」</div>
+        <div id="judgment"></div>
+    </main>
+
+    <footer></footer>
+    <script>
+        // 画像
+const gu = '<img src="グー.png" width="100">';
+const cho = '<img src="チョキ.png" width="100">';
+const par = '<img src="パー.png" width="100">';
+const win = '<img src="win.jpg" width="100">';
+const lose = '<img src="lose.jpg" width="100">';
+const draw = '<img src="draw.jpeg" width="100">';
+
+// ボタンに画像をセット
+$("#gu_btn").html(gu);
+$("#cho_btn").html(cho);
+$("#par_btn").html(par);
+
+
+// 3つのボタンに共通イベント
+$("li").on("click", function () {
+
+    // 自分の手
+    const myHand = this.id.replace("_btn", ""); // gu / cho / par
+
+    // PCの手
+    const hands = ["gu", "cho", "par"];
+    const pcHand = hands[Math.floor(Math.random() * 3)];
+
+    // PCの手を表示
+    const imgMap = { gu, cho, par };
+    $("#pc_hands").html(imgMap[pcHand]);
+
+    // 勝敗判定（if文）
+    let result = "";
+
+    if (myHand === pcHand) {
+        result = draw;
+    } else if (
+        (myHand === "gu"  && pcHand === "cho") ||
+        (myHand === "cho" && pcHand === "par") ||
+        (myHand === "par" && pcHand === "gu")
+    ) {
+        result = win;
+    } else {
+        result = lose;
+    }
+
+    $("#judgment").html(result);
+});
+   
+    </script>
+</body>
+
+</html>
